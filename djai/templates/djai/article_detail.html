@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+{% include 'djai/navbar.html'%}
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Title</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="main.css">
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!--    &lt;!&ndash; Navbar &ndash;&gt;-->
+<!--    <nav class="navbar navbar-expand-lg navbar-dark">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand fw-bold" href="#">YourSite</a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav ms-auto">-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#">Home</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link active" href="#">Blog</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#">About</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#">Contact</a>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+    <!-- Article Header -->
+    <header class="hero-section bg-dark text-white py-5 mb-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-3">Implementing Pagnition With Django</h1>
+                    <p class="lead mb-0">A brief introduction or subtitle for your article</p>
+                    <div class="mt-4">
+                        <span class="badge bg-primary me-2">Category</span>
+                        <span class="text-white-50">Published on <time datetime="2023-01-01">June 5, 2024</time></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Article Meta -->
+                <div class="d-flex align-items-center mb-5">
+                    <img src="{% static 'djai/images/na.jpeg' %}" alt="Author" class="rounded-circle me-3" width="50">
+                    <div>
+                        <h6 class="mb-0">Asfand Yar Khan</h6>
+                        <small class="text-muted">5 min read</small>
+                    </div>
+                </div>
+
+                <!-- Article Body -->
+                <article class="article-content">
+                    <p class="lead">Pagination refers to the process of dividing a large set of data into smaller, more manageable chunks, often referred to as "pages." This is particularly useful when displaying lists of data in a web application, such as search results or blog posts, to enhance user experience by loading data in parts rather than all at once.</p>
+
+                    <p>In this article we will explore how to add pagination in Django with a built-in Paginator class using a blog application as an example. This article assumes you have already created a blog application, added some blog posts, and implemented a "post_list" view function, which implements the working of a queryset to retrieve all the blog posts from the database and display them on a single page. We will use this view function to demonstrate how pagination works by dividing the blog posts across different pages.</p>
+
+                    <!-- Image with caption -->
+                    <figure class="my-4">
+                        <img src="{% static 'djai/images/1.png' %}" alt="Article Image" class="img-fluid rounded shadow">
+                        <figcaption class="mt-2 text-muted text-center">A caption for your image goes here</figcaption>
+                    </figure>
+                    <p>Edit the views.py file of the blog application to import the Django Paginator class django.core.paginator import Paginator and modify the post_list view as follows:</p>
+                    <figure class="my-4">
+                        <img src="{% static 'djai/images/2.png' %}" alt="Second Image" class="img-fluid rounded shadow">
+                    </figure>
+                    <p>The code mentioned above demonstrates a few essential additions needed in the view to enable pagination.Note the pagination happens in four simple steps in our blog application: </p>
+                    <p><strong>1- Splitting Data:</strong> To split the data into multiple pages we have instantiated the Paginator class.The Paginator class takes a list of items (such as posts_list view which is a list of blog posts) and divides it into pages. Each page contains a specified number of items.Three in this case. </p>
+                    <p><strong>2- Retrieve the current page number from the URL query parameters:</strong> request.GET is a dictionary-like object in Django that contains all the GET parameters from the URL. If you are wondering what a GET parameter is, it is a key-value pair included in the query string of a URL, used to pass data to the server in HTTP GET requests. These parameters are appended to the URL after a question mark (?) and are separated by ampersands (&) if there are multiple parameters.</p>
+                    <p>For example, our blog URL looks something like : <strong>http://127.0.0.1:8000/blog/?page=1</strong> in which page=1 is a GET parameter.</p>
+                    <p>The <strong>.get("page", 1)</strong> method retrieves the value linked with the key "page" from the <strong>request.GET</strong> dictionary. In this scenario, "page" serves as the key for the page number parameter in the URL. The second argument, 1, acts as a fallback default value. Essentially, if the "page" parameter is absent, the method defaults to rendering the first page.</p>
+                    <p><strong>3- Getting the Objects for the Desired Page:</strong> Use the <strong>page() method</strong> of the Paginator to retrieve the objects for the specific page.  This method returns a Page object, which we store in the posts variable.</p>
+                    <p><strong>4- Passing the Context :</strong> Lastly we pass the posts object to the template through the context dictonary. </p>
+                    <h3 class="mt-5 mb-3">Creating a pagination template</h3>
+                    <p>The second step of the process is creating a template which render's out the posts object. In the templates/ directory, create a new file and name it pagination.html and add the following code to it. </p>
+
+                    <figure class="my-4">
+                        <img src="{% static 'djai/images/3-1.png' %}" alt="Second Image" class="img-fluid rounded shadow">
+                    </figure>
+                    <p>The data displayed in the pagination controls comes from the page object, which is provided by Django's pagination system. This object contains information about the current page, such as whether there are previous or next pages  <strong>(`has_previous` and has_next),</strong> the current page number (`number`), and the total number of pages in the pagination set (`paginator.num_pages`).</p>
+                    <p>This <strong>class=pagination</strong> wraps the pagination controls, providing a visual container for navigating through pages of content. Inside the container, there are links for navigating to the previous and next pages, if available. These links are conditionally displayed based on whether there is a previous or next page {#(`{% if page.has_previous %}` and {% if page.has_next %})#}. Current Page Information: Alongside the navigation links, there's a display of the current page number and the total number of pages. This information helps users understand their current position within the paginated content.</p>
+                    <p>Lastly we need include this pegination.html template into the list.html template which renders out the list of blog posts.</p>
+                    <figure class="my-4">
+                        <img src="{% static 'djai/images/4.png' %}" alt="Second Image" class="img-fluid rounded shadow">
+                    </figure>
+                    <p>The {% verbatim %} <strong>{% include %}</strong> {% endverbatim %}  template tag loads and renders a specified template using the current template context. To pass additional context variables, we use the with keyword. The pagination template utilizes the page variable for rendering, and the Page object passed from our view to the template is named posts. By using with page=posts, we provide the expected variable to the pagination template. This method allows you to reuse the pagination template with any type of object.</p>
+
+                    <h3 class="mt-5 mb-3">Conclusion</h3>
+                    <p>Wrap up your article with a strong conclusion that summarizes your main points or provides a call to action.</p>
+                </article>
+
+                <!-- Tags -->
+
+
+                <!-- Author Bio -->
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+        <!-- Footer -->
+    <footer class="py-4 bg-dark text-white text-center">
+        <p>&copy; Asfand 2025 | Built with Django & Bootstrap</p>
+    </footer>
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>

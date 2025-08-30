@@ -1,0 +1,29 @@
+upstream uwsgi_app {
+    server unix:/code/uwsgi_app.sock;
+    }
+    server {
+        listen 80;
+        server_name www.asfanddev.com asfanddev.com;
+        return 301 https://$host$request_uri;
+        client_max_body_size 50M;
+    }
+    server {
+        listen 443 ssl;
+        ssl_certificate /code/ssl/djangoai.crt;
+        ssl_certificate_key /code/ssl/djangoai.key;
+        server_name www.asfanddev.com asfanddev.com;
+        client_max_body_size 100M;
+        error_log stderr warn;
+        access_log /dev/stdout main;
+        location / {
+        include /etc/nginx/uwsgi_params;
+        uwsgi_pass uwsgi_app;
+
+    }
+    location /static/ {
+        alias /code/static/;
+    }
+    location /media/ {
+        alias /code/media/;
+    }
+}

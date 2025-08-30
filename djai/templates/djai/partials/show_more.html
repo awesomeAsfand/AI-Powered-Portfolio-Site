@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<span>{{ remaining | linebreaks }}</span>
+<a href="#" class="d-block mt-2" hx-get="{% url 'show-less' pk %}" hx-target="#desc-{{pk}}" hx-swap="innerHTML" >Show less</a>
+</body>
+</html>

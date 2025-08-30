@@ -1,0 +1,2 @@
+# Ignore uWSGI socket file
+uwsgi_app.sock

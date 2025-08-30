@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="card-text">
+    {{truncated}}
+    <a href="#" class="d-block mt-2" hx-get="{% url 'show-more' pk %}" hx-target="#desc-{{pk}}" hx-swap="innerHTML" >Read More</a>
+
+</div>
+
+
+</body>
+</html>

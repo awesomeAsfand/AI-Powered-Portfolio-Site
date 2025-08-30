@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+{% extends 'djai/base.html'%}
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+{% block content %}
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
+    <!-- Intro Section -->
+    <section id="intro" class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3">Hello, I'm Asfand</h1>
+            <p class="lead">Backend Developer | Python & Django Enthusiast</p>
+            <a href="#about" class="btn btn-outline-light mt-3">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container ">
+            <h2 class="section-title text-center mb-5">About Me</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="{% static 'djai/images/image_01.jpg' %}" class="img-thumbnail w-75" alt="Profile">
+                </div>
+                <div class="col-md-6">
+                    <p class="lead">{{ about.bio|default:"I'm a backend developer with a Master's in Computer Science, skilled in Python and Django. I build robust, scalable web applications." }}</p>
+                    <p><strong>Skills:</strong> {{ about.skills|default:"Python, Django, SQL, REST APIs" }}</p>
+<!--                    <a href="{% static 'djai/files/ayk.pdf' %}" class="btn btn-primary" download>Download CV</a>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Works Section -->
+    <section id="works" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">My Works</h2>
+            <div class="row">
+                {% for project in project %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 d-flex flex-column">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                        {% else %}
+<!--                        <img src="{% static 'djai/images/rent-a-car.png' %}" class="card-img-top" alt="Placeholder">-->
+                        <img src="{% if project.image %} {{ project.image.url }} {%else%}{%static 'djai/images/na.jpeg'%}{% endif %}" class="card-img-top" alt="Placeholder">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ project.title }}</h5>
+                            <p class="card-text">{{ project.description| linebreaks }}</p>
+                            <p><strong>Technologies:</strong> {{ project.technologies }}</p>
+                            {% if project.link %}
+                            <a href="{{ project.link }}" class="btn btn-outline-primary mt-auto" target="_blank" rel="noopener noreferrer">View Project</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center">No projects available. Add some via the admin panel!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+        <!-- Articles Section -->
+    <section id="articles" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">My Articles</h2>
+            <div class="row">
+                {% for articles_list in articles_list %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 d-flex flex-column ">
+                        <img src="{% if articles_list.image %} {{ articles_list.image.url }} {%else%}{%static 'djai/images/na.jpeg'%}{% endif %}" class="card-img-top" alt="Placeholder">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ articles_list.title }}</h5>
+                            <p class="card-text flex-grow-1">{{ articles_list.description| linebreaks }}</p>
+                            {% if articles_list.link %}
+                            <a href="{{ articles_list.link }}" class="btn btn-outline-primary mt-auto" target="_blank" rel="noopener noreferrer">Read Full Article on Linkedin</a>
+                            {%endif%}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center">No articles available. Add some via the admin panel!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+        <!-- Education Section -->
+<section id="education" class="section bg-light py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Education</h2>
+    <div class="row g-4">
+      <!-- Computer Science -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title">
+              <i class="fas fa-laptop-code text-primary me-2"></i>
+              Master's in Computer Science
+            </h4>
+            <h6 class="text-muted">National University of Modern Languages, Islamabad | 2018–2022</h6>
+            <span class="badge bg-primary mb-2">CGPA: 3.23/4.00</span>
+            <ul>
+              <li>Specialized in Data Structures, AI, Software Engineering, and Networks</li>
+              <li>Final Project: <strong>Smart Complaint Management System</strong></li>
+              <li>Strong foundation in problem-solving and full-cycle development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- MBA -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title">
+              <i class="fas fa-briefcase text-success me-2"></i>
+              Master's in Business Administration
+            </h4>
+            <h6 class="text-muted">National University of Modern Languages, Islamabad | 2014–2018</h6>
+            <span class="badge bg-success mb-2">CGPA: 2.78/4.00</span>
+            <ul>
+              <li>Focus on Financial Management, Strategy, and Risk Management</li>
+              <li>Skills in business research and data analysis</li>
+              <li>Bridges technology and business expertise</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+        <!-- Contact Section -->
+<section id="contact" class="section bg-light py-5">
+
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Get in Touch</h2>
+    <div class="row g-4">
+      <!-- Contact Info Card -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title mb-4">
+              <i class="fas fa-address-book text-primary me-2"></i>Contact Information
+            </h5>
+            <p><i class="fas fa-envelope text-danger me-2"></i>Email:
+              <a href="mailto:asfand.asfand@gmail.com" class="text-decoration-none">asfand.asfand@gmail.com</a>
+            </p>
+            <p><i class="fas fa-phone-alt text-success me-2"></i>Phone:
+              <a href="tel:+1234567890" class="text-decoration-none">+1 234 567 890</a>
+            </p>
+            <h6 class="mt-4">Find me on</h6>
+            <ul class="list-inline mt-2">
+              <li class="list-inline-item">
+                <a href="https://github.com/awesomeAsfand" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://www.linkedin.com/in/asfand-yar-khan-4252a6260/ " rel="noopener noreferrer" target="_blank" class="btn btn-outline-primary btn-sm ">
+                  <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form Card -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title mb-4">
+              <i class="fas fa-paper-plane text-primary me-2"></i>Send a Message
+            </h5>
+              <div id="form-messages"></div>
+            <form method="post" hx-post="{% url 'contact' %}" hx-target="#form-messages" hx-swap="outerHTML">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- AI Assistant Button -->
+    <button class="btn btn-primary ai-btn rounded-circle" data-bs-toggle="modal" data-bs-target="#aiModal">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-10a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/>
+        </svg>
+    </button>
+
+
+    <!-- AI Assistant Modal -->
+     <div class="modal fade" id="aiModal" tabindex="-1" aria-labelledby="aiModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="aiModalLabel">Ask My AI Assistant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="post" action=""
+                          hx-post="{% url 'ask_ai'%}"
+                          hx-target="#ai-response-container"
+                          hx-swap="innerHTML">
+
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ask_form.question}}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Ask</button>
+                    </form>
+                    <div id="ai-response-container" class="mt-3">
+                        {% if ai_response %}
+                        <div class="alert alert-info>"> </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark text-white text-center">
+        <p>&copy; Asfand 2025 | Built with Django & Bootstrap</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'djai/js/main.js' %}"></script>
+
+{% endblock %}
+</body>
+</html>
